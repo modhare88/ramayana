@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rāmāyaṇa — The Epic and Its Worlds</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+body[data-lang="en"] .lang-sep,body[data-lang="mr"] .lang-sep{display:none}
+h2 .lang-mr,h3 .lang-mr{font-weight:normal}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:5.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/.ovibar{height:6px;border-radius:3px;background:var(--accent-soft);margin:.5rem 0 .2rem;overflow:hidden}.ovibar i{display:block;height:100%;background:var(--accent);opacity:.75}/*BAR-CSS*/
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="index.html"><span>&#x0950;</span> Rāmāyaṇa Study</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ श्रीरामजयम् ॥</div>
+
+<h1 class="deva">रामायणम्</h1>
+<h2 class="catch"><span class="lang-en">Rāmāyaṇa — The Epic and Its Worlds</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रामायण — महाकाव्य आणि त्याची विश्वे</span></h2>
+<div class="lang-en"><p>The Rāmāyaṇa — &ldquo;the journey of Rāma&rdquo; — is the ādikāvya, the first poem, composed by Śrīmad Vālmīki Muni: some 24,000 ślokas in seven kāṇḍas narrating the life of Lord Śrī Rāma. It is among the oldest and most influential epics of humanity — a scripture, a history, a mirror of dharma, and a story retold in hundreds of languages across Asia for over two thousand years.</p></div><div class="lang-mr">रामायण — “रामाचा प्रवास” — हे आदिकाव्य, पहिले महाकाव्य आहे; श्रीमद् वाल्मीकी मुनींनी रचलेले — सुमारे 24,000 श्लोक, सात काण्डांत भगवान श्रीरामांचे जीवनकथन करणारे. हे मानवजातीच्या प्राचीनतम आणि सर्वाधिक प्रभावी महाकाव्यांपैकी एक आहे — एक शास्त्र, एक इतिहास, धर्माचा आरसा, आणि दोन हजारांहून अधिक वर्षे आशियाभर शेकडो भाषांत पुनःपुन्हा सांगितली गेलेली कथा.</div>
+
+<div class="recnote"><span class="lang-en"><b>The source of all.</b> Every retelling bows to Vālmīki first. The Kamba Rāmāyaṇam, the Rāmcharitmānas, the Rāmakien of Thailand, the Reamker of Cambodia — each in its own tongue and age — all trace their lifeblood to Vālmīki's Sanskrit original. This library therefore begins at the source: the deep-dive below is of the <b>Vālmīki Rāmāyaṇa</b> itself, verse by verse.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सर्वांचे मूळ. प्रत्येक पुनर्कथन प्रथम वाल्मीकींना वंदन करते. कंब रामायणम्, रामचरितमानस, थायलंडचे रामकियेन, कंबोडियाचे रीमकेर — प्रत्येक आपापल्या भाषेत आणि काळात — या सर्वांच्या जीवनरक्ताचा उगम वाल्मीकींच्या संस्कृत मूळकृतीत आहे. म्हणूनच हा ग्रंथालय मूळापासून सुरू होतो: खालील सखोल अभ्यास हा स्वतः वाल्मीकि रामायणाचाच आहे — श्लोकामागून श्लोक.</span></div>
+
+<h2 class="catch"><span class="lang-en">Our Deep-Dive Library</span><span class="lang-sep"> &middot; </span><span class="lang-mr">आमचा सखोल अभ्यास-ग्रंथालय</span></h2>
+<div class="lang-en"><p class="meta">Verse-by-verse study: Devanagari and IAST, sandhi-vigraha, word-by-word grammar with usage examples, English and Marathi translations, spiritual meaning, and commentaries — kāṇḍa by kāṇḍa, sarga by sarga, verse by verse.</p></div><div class="lang-mr">श्लोकामागून श्लोक अभ्यास: देवनागरी आणि IAST, संधि-विग्रह, उदाहरणांसह शब्दशः व्याकरण, इंग्रजी आणि मराठी अनुवाद, आध्यात्मिक अर्थ आणि टीका — काण्डामागून काण्ड, सर्गामागून सर्ग, श्लोकामागून श्लोक.</div>
+
+<a class="ch-card" href="valmiki-ramayana/index.html">
+  <h3><span class="lang-en">Vālmīki Rāmāyaṇa — deep dive</span><span class="lang-sep"> &middot; </span><span class="lang-mr">वाल्मीकि रामायण — सखोल अभ्यास</span></h3>
+  <div class="deva">श्रीमद्वाल्मीकिरामायणम्</div>
+  <p class="meta"><span class="lang-en">Sanskrit &middot; 7 kāṇḍas &middot; ~24,000 ślokas &middot; in progress</span><span class="lang-sep"> &middot; </span><span class="lang-mr">संस्कृत · 7 काण्डे · सुमारे 24,000 श्लोक · अभ्यास सुरू</span></p>
+  <div class="ovibar" title="23200 pages"><i style="width:100%"></i></div>
+  <p><span class="lang-en">The ādikāvya itself: Nārada's narration, Rāma's birth, the exile, the forest, the search, the war, and the return. Includes the scientific dating investigation (Nilesh Oak's timeline and other scholars).</span><span class="lang-sep"> &middot; </span><span class="lang-mr">स्वतः आदिकाव्य: नारदांचे कथन, रामजन्म, वनवास, अरण्यवास, शोध, युद्ध आणि पुनरागमन. शास्त्रीय कालनिर्णय-संशोधनासह (निलेश ओक यांची कालरेखा व इतर अभ्यासक).</span></p>
+</a>
+
+<a class="ch-card" href="ramcharitmanas/index.html">
+  <h3><span class="lang-en">Rāmcharitmānas — coming next</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रामचरितमानस — पुढील अभ्यास</span></h3>
+  <div class="deva">श्रीरामचरितमानसम्</div>
+  <p class="meta"><span class="lang-en">Awadhi &middot; 7 sōpānas &middot; Goswāmī Tulsīdās</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अवधी · 7 सोपान · गोस्वामी तुलसीदास</span></p>
+  <div class="ovibar" title="10656 pages"><i style="width:46%"></i></div>
+  <p><span class="lang-en">Tulsīdās's beloved retelling — the Rāmāyaṇa as sung in millions of homes. Deep-dive to follow the Vālmīki study.</span><span class="lang-sep"> &middot; </span><span class="lang-mr">तुलसीदासांची लाडकी पुनर्कथा — लाखो घरांत गायले जाणारे रामायण. वाल्मीकि-अभ्यासानंतर सखोल अभ्यास येईल.</span></p>
+</a>
+
+<h2 class="catch"><span class="lang-en">Dating the Rāmāyaṇa</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रामायणाचा कालनिर्णय</span></h2>
+<div class="lang-en"><p>When did these events happen — as history, not only as poetry? Vālmīki packed the epic with hundreds of astronomical observations, and the sky is a clock. Our investigation presents the datings side by side, with <b>Nilesh Oak's archaeoastronomical timeline as the preferred, most scientific</b>:</p></div><div class="lang-mr">हे प्रसंग प्रत्यक्षात केव्हा घडले — केवळ काव्य म्हणून नव्हे, तर इतिहास म्हणून? वाल्मीकींनी महाकाव्यात शेकडो खगोलीय निरीक्षणे गुंफली आहेत, आणि आकाश हेच घड्याळ आहे. आमचे संशोधन विविध कालनिर्णय एकत्र मांडते — त्यात &lt;b&gt;निलेश ओक यांची पुरातत्त्व-खगोलीय कालरेखा सर्वांत शास्त्रीय म्हणून प्राधान्य&lt;/b&gt; दिलेली आहे:</div>
+<ul class="themes"><li><span class="lang-en"><b>Nilesh Oak</b> — Rāma-Rāvaṇa war <b>12209 BCE</b>, birth ~12240 BCE; 600+ observations, four precession &lsquo;linchpins&rsquo;, comet anchor near Mūla nakṣatra</span><span class="lang-sep"> &middot; </span><span class="lang-mr">निलेश ओक — राम-रावण युद्ध इ.स.पू. 12209, जन्म सुमारे इ.स.पू. 12240; 600+ निरीक्षणे, अयनचलनाचे चार ‘आधारस्तंभ’, मूळ नक्षत्राजवळ धूमकेतूचा आधार</span></li><li><span class="lang-en"><b>P. V. Vartak</b> — birth 4 December 7323 BCE, from the Bālakāṇḍa birth chart</span><span class="lang-sep"> &middot; </span><span class="lang-mr">प. वि. वर्तक — जन्म 4 डिसेंबर इ.स.पू. 7323, बालकाण्डातील जन्मकुंडलीवरून</span></li><li><span class="lang-en"><b>Pushkar Bhatnagar</b> — birth 10 January 5114 BCE, same chart via planetarium software</span><span class="lang-sep"> &middot; </span><span class="lang-mr">पुष्कर भटनागर — जन्म 10 जानेवारी इ.स.पू. 5114, तीच कुंडली — तारांगण-सॉफ्टवेअरद्वारे</span></li><li><span class="lang-en"><b>Traditional</b> — Tretā Yuga, ~8.7 lakh+ years ago by yuga arithmetic</span><span class="lang-sep"> &middot; </span><span class="lang-mr">पारंपरिक — त्रेतायुग, युगगणनेनुसार सुमारे 8.7 लाख+ वर्षांपूर्वी</span></li><li><span class="lang-en"><b>Academic</b> — text composed ~7th–5th c. BCE core (Bāla/Uttara later); events undetermined</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अकादमिक — ग्रंथरचना सुमारे इ.स.पू. 7व्या–5व्या शतकातील मूळ (बाल/उत्तर नंतरची); प्रसंग अनिर्णीत</span></li></ul>
+<p><a href="valmiki-ramayana/dating/index.html"><span class="lang-en">Read the full dating investigation &rarr;</span><span class="lang-sep"> &middot; </span><span class="lang-mr">संपूर्ण कालनिर्णय-संशोधन वाचा &amp;rarr;</span></a></p>
+
+<h2 class="catch"><span class="lang-en">The Rāmāyaṇas of the World</span><span class="lang-sep"> &middot; </span><span class="lang-mr">जगभरातील रामायणे</span></h2>
+<div class="lang-en"><p>No other story has been reborn so many times. Each version below drank from Vālmīki's well — and each, in its opening verses, bows to the ādikavi before daring to retell.</p></div><div class="lang-mr">इतर कोणतीही कथा इतक्या वेळा पुनर्जन्मली नाही. खालील प्रत्येक आवृत्तीने वाल्मीकींच्या विहिरीतून पाणी प्याले आहे — आणि प्रत्येक, आपल्या प्रारंभिक श्लोकांत, पुनः सांगण्याचे धाडस करण्यापूर्वी आदिकवीला वंदन करते.</div>
+
+<h3 style="color:var(--accent)"><span class="lang-en">In Sanskrit</span><span class="lang-sep"> &middot; </span><span class="lang-mr">संस्कृतमध्ये</span></h3>
+<ul class="themes"><li><span class="lang-en"><b>Adhyātma Rāmāyaṇa</b> — the &lsquo;spiritual Rāmāyaṇa&rsquo; (within the Brahmāṇḍa Purāṇa); the story as Vedānta, dear to bhakti traditions</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अध्यात्म रामायण — ‘आध्यात्मिक रामायण’ (ब्रह्माण्ड पुराणांतर्गत); वेदान्तरूपातील कथा, भक्तिपरंपरांना प्रिय</span></li><li><span class="lang-en"><b>Yoga Vāsiṣṭha</b> — attributed to Vālmīki himself; the long dialogue of Vasiṣṭha and Rāma on liberation, framed by the epic</span><span class="lang-sep"> &middot; </span><span class="lang-mr">योगवासिष्ठ — स्वतः वाल्मीकींचेच मानले जाते; मोक्षाविषयी वसिष्ठ-राम यांचा दीर्घ संवाद, महाकाव्याच्या चौकटीत</span></li><li><span class="lang-en"><b>Ānanda Rāmāyaṇa, Adbhuta Rāmāyaṇa, Bhusundi Rāmāyaṇa</b> — later Sanskrit retellings expanding the divine play</span><span class="lang-sep"> &middot; </span><span class="lang-mr">आनंद रामायण, अद्भुत रामायण, भुशुण्डि रामायण — दिव्यलीलेचा विस्तार करणारी नंतरची संस्कृत पुनर्कथने</span></li></ul>
+
+<h3 style="color:var(--accent)"><span class="lang-en">In Indian languages</span><span class="lang-sep"> &middot; </span><span class="lang-mr">भारतीय भाषांमध्ये</span></h3>
+<ul class="themes"><li><span class="lang-en"><b>Kamba Rāmāyaṇam</b> (Tamil, Kambar, 12th c.) — the Tamil Veda of the epic</span><span class="lang-sep"> &middot; </span><span class="lang-mr">कंब रामायणम् (तमिळ, कंबर, 12वे शतक) — महाकाव्याचा तमिळ वेद</span></li><li><span class="lang-en"><b>Ranganātha Rāmāyaṇam</b> (Telugu, Gona Budda Reddy, 13th c.) and <b>Molla Rāmāyaṇam</b> (Telugu, Atukuri Molla, 16th c.)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रंगनाथ रामायणम् (तेलुगू, गोन बुड्डा रेड्डी, 13वे शतक) आणि मोल्ला रामायणम् (तेलुगू, अतुकूरि मोल्ला, 16वे शतक)</span></li><li><span class="lang-en"><b>Torave Rāmāyaṇa</b> (Kannada, Kumāra Vālmīki, 16th c.)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">तोरवे रामायण (कन्नड, कुमार वाल्मीकि, 16वे शतक)</span></li><li><span class="lang-en"><b>Adhyātma Rāmāyaṇam Kilippāṭṭu</b> (Malayalam, Ezhuthachan, 16th c.)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">अध्यात्म रामायणम् किळिप्पाट्टु (मल्याळम्, एझुत्तच्छन, 16वे शतक)</span></li><li><span class="lang-en"><b>Kṛttivāsī Rāmāyaṇ</b> (Bengali, Kṛttibās Ojhā, 15th c.)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">कृत्तिवासी रामायण (बंगाली, कृत्तिबास ओझा, 15वे शतक)</span></li><li><span class="lang-en"><b>Saptakāṇḍa Rāmāyaṇa</b> (Assamese, Mādhava Kandalī, 14th c.)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सप्तकाण्ड रामायण (आसामी, माधव कंदली, 14वे शतक)</span></li><li><span class="lang-en"><b>Bichitra/Vilankā Rāmāyaṇa</b> (Odia, Sāralā Dāsa, 15th c.)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">बिचित्र/विलंका रामायण (ओडिया, सारला दास, 15वे शतक)</span></li><li><span class="lang-en"><b>Bhāvārtha Rāmāyaṇa</b> (Marathi, Sant Eknāth, 16th c.)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">भावार्थ रामायण (मराठी, संत एकनाथ, 16वे शतक)</span></li><li><span class="lang-en"><b>Rāmcharitmānas</b> (Awadhi, Tulsīdās, 16th c.) — our next deep-dive</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रामचरितमानस (अवधी, तुलसीदास, 16वे शतक) — आमचा पुढील सखोल अभ्यास</span></li></ul>
+
+<h3 style="color:var(--accent)"><span class="lang-en">Jain and Buddhist tellings</span><span class="lang-sep"> &middot; </span><span class="lang-mr">जैन आणि बौद्ध कथने</span></h3>
+<ul class="themes"><li><span class="lang-en"><b>Paumacariya</b> (Prakrit, Vimalasūri) — the Jain Rāmāyaṇa, among the earliest retellings</span><span class="lang-sep"> &middot; </span><span class="lang-mr">पउमचरिय (प्राकृत, विमलसूरि) — जैन रामायण, प्राचीनतम पुनर्कथनांपैकी एक</span></li><li><span class="lang-en"><b>Daśaratha Jātaka</b> (Pāli) — the Buddhist telling, where Rāma is a bodhisatta</span><span class="lang-sep"> &middot; </span><span class="lang-mr">दशरथ जातक (पाली) — बौद्ध कथन, ज्यात राम बोधिसत्त्व आहेत</span></li></ul>
+
+<h3 style="color:var(--accent)"><span class="lang-en">Across Southeast Asia</span><span class="lang-sep"> &middot; </span><span class="lang-mr">आग्नेय आशियात</span></h3>
+<ul class="themes"><li><span class="lang-en"><b>Rāmakien</b> (Thailand) — living national epic, performed in khon masked dance</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रामकियेन (थायलंड) — जिवंत राष्ट्रीय महाकाव्य, खोन मुखवटाधारी नृत्यात सादर होते</span></li><li><span class="lang-en"><b>Reamker</b> (Cambodia) — carved on the walls of Angkor Wat</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रीमकेर (कंबोडिया) — अंकोरवाटच्या भिंतींवर कोरलेले</span></li><li><span class="lang-en"><b>Kakawin Rāmāyaṇa</b> (Old Javanese, ~9th c.) — danced at Prambanan, Indonesia</span><span class="lang-sep"> &middot; </span><span class="lang-mr">ककविन रामायण (प्राचीन जावानीज, सुमारे 9वे शतक) — इंडोनेशियातील प्रांबानन येथे नृत्यरूपात सादर</span></li><li><span class="lang-en"><b>Hikayat Seri Rama</b> (Malay), <b>Phra Lak Phra Lam</b> (Lao), <b>Yama Zatdaw</b> (Burmese)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">हिकायत सेरी राम (मलय), फ्रा लक फ्रा लाम (लाओ), यामा झात्दॉ (बर्मी)</span></li></ul>
+
+<h2 class="catch"><span class="lang-en">Classical Commentaries</span><span class="lang-sep"> &middot; </span><span class="lang-mr">शास्त्रीय टीका</span></h2>
+<div class="lang-en"><p>Nine great scholars and more have commented on Vālmīki's text; their ṭīkās guide our verse-by-verse study:</p></div><div class="lang-mr">वाल्मीकींच्या ग्रंथावर नऊ महान पंडित आणि इतरांनी टीका लिहिल्या आहेत; त्यांच्या टीका आमच्या श्लोकामागून श्लोक अभ्यासाला मार्गदर्शन करतात:</div>
+<ul class="themes"><li><span class="lang-en"><b>Govindarāja</b> — <span class="deva">रामायणभूषणम्</span> (Rāmāyaṇa Bhūṣaṇa); supreme among South Indian commentators, the Śrī-Vaiṣṇava reading centred on prapatti (surrender)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">गोविंदराज — &lt;span class=&quot;deva&quot;&gt;रामायणभूषणम्&lt;/span&gt;; दक्षिण भारतीय टीकाकारांत सर्वश्रेष्ठ; प्रपत्ति (शरणागती) केंद्रस्थानी असलेले श्रीवैष्णव वाचन</span></li><li><span class="lang-en"><b>Maheśvara Tīrtha</b> — <span class="deva">तत्त्वदीपिका</span> (Tattvadīpikā)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">महेश्वर तीर्थ — &lt;span class=&quot;deva&quot;&gt;तत्त्वदीपिका&lt;/span&gt;</span></li><li><span class="lang-en"><b>Mādhavayogī (Kaṭaka)</b> — <span class="deva">अमृतकटकम्</span> (Amṛtakaṭaka)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">माधवयोगी (कटक) — &lt;span class=&quot;deva&quot;&gt;अमृतकटकम्&lt;/span&gt;</span></li><li><span class="lang-en"><b>Śivasahāya</b> — <span class="deva">रामायणशिरोमणिः</span> (Rāmāyaṇa Śiromaṇi)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">शिवसहाय — &lt;span class=&quot;deva&quot;&gt;रामायणशिरोमणिः&lt;/span&gt;</span></li><li><span class="lang-en"><b>Tryambakarāyamakhi</b> — <span class="deva">धर्मकूटम्</span> (Dharmakūṭa)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">त्र्यंबकरायमखी — &lt;span class=&quot;deva&quot;&gt;धर्मकूटम्&lt;/span&gt;</span></li><li><span class="lang-en"><b>Rāmavarmā</b> — <span class="deva">रामायणतिलकम्</span> (Rāmāyaṇa Tilaka)</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रामवर्मा — &lt;span class=&quot;deva&quot;&gt;रामायणतिलकम्&lt;/span&gt;</span></li></ul>
+
+<h2 class="catch"><span class="lang-en">Societal and Cultural Impact</span><span class="lang-sep"> &middot; </span><span class="lang-mr">सामाजिक आणि सांस्कृतिक प्रभाव</span></h2>
+<div class="lang-en"><p>The Rāmāyaṇa is not only read — it is lived. Its imprint on society across millennia:</p></div><div class="lang-mr">रामायण केवळ वाचले जात नाही — ते जगले जाते. सहस्रकांपासून समाजावर त्याची छाप:</div>
+<ul class="themes"><li><span class="lang-en"><b>Dharma made visible</b> — Rāma as <i>maryādā-puruṣottama</i>, the ideal of the righteous king, son, husband and brother; Sītā as the ideal of strī-dharma and steadfastness; Hanumān as the ideal of selfless service</span><span class="lang-sep"> &middot; </span><span class="lang-mr">धर्म प्रत्यक्ष — &lt;i&gt;मर्यादा-पुरुषोत्तम&lt;/i&gt; राम: धार्मिक राजा, पुत्र, पती आणि बंधू यांचा आदर्श; सीता — स्त्रीधर्म आणि दृढतेचा आदर्श; हनुमान — निःस्वार्थ सेवेचा आदर्श</span></li><li><span class="lang-en"><b>Rāmlīlā</b> — the annual dramatic re-enactment across North India, recognised by UNESCO as Intangible Cultural Heritage</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रामलीला — उत्तर भारतभर वार्षिक नाट्यरूप सादरीकरण; युनेस्कोच्या अमूर्त सांस्कृतिक वारशात समाविष्ट</span></li><li><span class="lang-en"><b>Dīpāvalī and Vijayādaśamī/Dussehra</b> — the festivals of Rāma's return to Ayodhyā and his victory over Rāvaṇa, celebrated by hundreds of millions</span><span class="lang-sep"> &middot; </span><span class="lang-mr">दीपावली आणि विजयादशमी/दसरा — रामांच्या अयोध्याप्रत्यागमनाचा आणि रावणावरील विजयाचा उत्सव; कोट्यवधी लोक साजरा करतात</span></li><li><span class="lang-en"><b>Stage and dance</b> — Kathakali, Yakshagāna, Thai khon, Cambodian royal ballet, Javanese sendratari: the epic as living theatre</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रंगमंच आणि नृत्य — कथकली, यक्षगान, थाई खोन, कंबोडियन राजनृत्य, जावानीज सेंद्रतारी: जिवंत नाट्यरूपातील महाकाव्य</span></li><li><span class="lang-en"><b>Stone and paint</b> — from Ellora and Angkor Wat to Prambanan; Rāmāyaṇa panels in temples across Asia</span><span class="lang-sep"> &middot; </span><span class="lang-mr">शिल्प आणि चित्र — एलोरा आणि अंकोरवाटपासून प्रांबाननपर्यंत; आशियाभरातील मंदिरांत रामायणशिल्पे</span></li><li><span class="lang-en"><b>Language itself</b> — proverbs, names, and ideals drawn from the epic saturate everyday speech from Ayodhyā to Ayutthaya</span><span class="lang-sep"> &middot; </span><span class="lang-mr">भाषाच — महाकाव्यातून आलेली म्हणी, नावे आणि आदर्श अयोध्येपासून अयुत्थयापर्यंत दैनंदिन बोलीत भिनले आहेत</span></li><li><span class="lang-en"><b>Rāmarājya</b> — the enduring political and moral ideal of the just, prosperous, dharma-ruled state</span><span class="lang-sep"> &middot; </span><span class="lang-mr">रामराज्य — न्यायी, समृद्ध, धर्मशासित राज्याचा चिरंतन राजकीय आणि नैतिक आदर्श</span></li></ul>
+<div class="lang-en"><p class="meta">This page will grow with the library: each section above will gain its own deep-dive pages as the study proceeds.</p></div><div class="lang-mr">ग्रंथालयाबरोबर हे पानही वाढेल: अभ्यास पुढे जाताना वरील प्रत्येक विभागाला स्वतःची सखोल अभ्यासपाने मिळतील.</div>
+
+<div class="jayjay end deva">॥ श्रीरामजयम् ॥</div>
+<div class="footer"><span class="bl-en lang-en">Rāmāyaṇa Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">रामायण अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'ramayana-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+</body>
+</html>
